@@ -17,11 +17,11 @@
   // Portrait expression per game state (DESIGN §e). character.js implements
   // drawPortrait(ctx, expression) for these five strings.
   var PORTRAIT = {
-    intro: 'squint',
-    spectacles: 'hopeful',
-    wick: 'glasses',
-    oil: 'nod',
-    lit: 'beam',
+    intro: 'squinting',
+    spectacles: 'squinting',
+    wick: 'spectacles',
+    oil: 'nodding',
+    lit: 'beaming',
   };
 
   var current = { speaker: '', text: '', shown: 0, startedAt: 0, instant: false };
@@ -103,9 +103,11 @@
     ctx.strokeRect(px, py, 64, 64);
     if (window.Character && typeof window.Character.drawPortrait === 'function') {
       var expr = current.speaker === 'MARLOW'
-        ? (PORTRAIT[g.state] || 'squint')
+        ? (PORTRAIT[g.state] || 'squinting')
         : (current.speaker === 'CAT' ? 'cat' : 'you');
-      window.Character.drawPortrait(ctx, expr, px, py, 64, 64);
+      /* drawPortrait takes a centre + radius: centre the 60px disc in the
+         64x64 frame (px,py is the frame's top-left corner). */
+      window.Character.drawPortrait(ctx, expr, px + 32, py + 32, 30);
     }
 
     // Speaker tag, brass small caps.

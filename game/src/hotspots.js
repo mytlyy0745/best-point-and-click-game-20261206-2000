@@ -86,7 +86,7 @@ var hotspots = (function () {
     var f = flags();
     switch (h.id) {
       case 'lamp':
-        if (selItem === 'oilCan') return 'Oil the lamp';
+        if (selItem === 'oilcan') return 'Oil the lamp';
         if (selItem === 'wick') return 'Fit the wick';
         if (selItem === 'matchbox') return 'Light the lamp';
         if (state === 'lit') return 'The Lamp (lit)';
@@ -191,3 +191,6 @@ var hotspots = (function () {
     draw: drawHotspotHighlights
   };
 })();
+
+/* Coordinator integration: main.js calls window.Hotspots (capitalised). */
+window.Hotspots = hotspots;

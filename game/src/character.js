@@ -479,3 +479,6 @@ var character = (function () {
     draw: drawMarlow
   };
 })();
+
+/* Coordinator integration: main.js calls window.Character (capitalised). */
+window.Character = character;

@@ -160,3 +160,6 @@ var chord = AudioSys.chord;
 var mrrp = AudioSys.mrrp;
 var setMuted = AudioSys.setMuted;
 var isMuted = AudioSys.isMuted;
+
+/* Coordinator integration: main.js calls sounds via window.Audio. */
+window.Audio = AudioSys;

@@ -704,3 +704,6 @@ var scene = (function () {
     draw: drawBackground
   };
 })();
+
+/* Coordinator integration: main.js calls window.Scene (capitalised). */
+window.Scene = scene;

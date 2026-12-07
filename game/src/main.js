@@ -91,6 +91,11 @@
 
     if (window.Hotspots && typeof window.Hotspots.drawHotspotHighlights === 'function') {
       var hovered = GameState.flags.forceHover || GameState.hovered;
+      /* Coordinator integration: ?shot=cover also labels the shelf and
+         window (flags.stagingLabels) even though they are not hovered. */
+      if (GameState.flags.stagingLabels) {
+        hovered = (hovered ? [hovered] : []).concat(GameState.flags.stagingLabels);
+      }
       window.Hotspots.drawHotspotHighlights(ctx, hovered);
     }
 
