@@ -381,7 +381,7 @@ var scene = (function () {
       g.stroke();
     }
     /* Brass oil can, x 1100-1170, y 240-320, until taken. */
-    if (!f.oilCanTaken) {
+    if (!f.oilcanTaken) {
       g.fillStyle = P.brass;
       rr(g, 1106, 262, 44, 44, 6);
       g.fill();
@@ -635,7 +635,7 @@ var scene = (function () {
 
   function flagsKey() {
     var f = flags();
-    return [f.spectaclesTaken, f.oilCanTaken, f.matchboxTaken,
+    return [f.spectaclesTaken, f.oilcanTaken, f.matchboxTaken,
             f.lampOiled, f.wickFitted].map(function (v) {
       return v ? '1' : '0';
     }).join('');

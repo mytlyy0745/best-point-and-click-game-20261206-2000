@@ -97,7 +97,7 @@ var hotspots = (function () {
       case 'window':
         return f.spectaclesTaken ? 'Look out the window' : 'Take the spectacles';
       case 'shelf':
-        return f.oilCanTaken ? 'Look at the shelf' : 'Take the oil can';
+        return f.oilcanTaken ? 'Look at the shelf' : 'Take the oil can';
       case 'desk':
         return f.matchboxTaken ? 'Look at the desk' : 'Take the matchbox';
       case 'cat':

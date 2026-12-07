@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moth &amp; Lantern — a point-and-click game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0d2027;
+    min-height: 100%;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  canvas#game {
+    display: block;
+    width: min(1280px, 100vw);
+    height: auto;
+    background: #16323a;
+    cursor: default;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<script>
+  // Wiring only: read the ?shot= param for the screenshot presets.
+  // shots.js (loaded below) applies the preset; this snippet only
+  // exposes the name and freezes the clock so ?shot= frames render
+  // deterministically (moth position, Marlow's breathing).
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var shot = params.get('shot');
+    if (shot) {
+      window.__SHOT_NAME__ = shot;
+      window.__SHOT_TIME__ = 2.5;
+    }
+  })();
+</script>
+<script src="src/audio.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/character.js"></script>
+<script src="src/hotspots.js"></script>
+<script src="src/inventory.js"></script>
+<script src="src/dialogue.js"></script>
+<script src="src/puzzles.js"></script>
+<script src="src/input.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
