@@ -53,9 +53,12 @@
     return hasLine && !current.instant && shownCount() < current.text.length;
   }
 
-  // Finish the line at once (click on the dialogue box).
+  // Finish the line at once (click on the dialogue box). shownCount()
+  // recomputes from the clock, so setting shown alone is a no-op (QA B2):
+  // mark the line instant so the full text shows.
   function complete() {
     current.shown = current.text.length;
+    current.instant = true;
   }
 
   function visibleText() {

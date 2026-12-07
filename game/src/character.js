@@ -37,11 +37,14 @@ var character = (function () {
     if (!state) return o;
     if (typeof state === 'string') {
       o.state = state;
-      o.spectacles = (state !== 'intro');
+      /* Marlow wears the spectacles only AFTER the player hands them over
+         (state wick/oil/lit). In state 'spectacles' the player holds them
+         and Marlow is still squinting (QA B3). */
+      o.spectacles = (state === 'wick' || state === 'oil' || state === 'lit');
     } else {
       o.state = state.state || 'intro';
       o.spectacles = !!state.spectacles ||
-        (state.state && state.state !== 'intro');
+        (state.state === 'wick' || state.state === 'oil' || state.state === 'lit');
       if (typeof state.headTurn === 'number') o.headTurn = state.headTurn;
       if (typeof state.time === 'number') o.time = state.time;
     }

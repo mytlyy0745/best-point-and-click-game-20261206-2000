@@ -33,9 +33,14 @@
     };
   }
 
+  /* getHotspotAt returns the hotspot OBJECT; the rest of the game
+     (puzzles.js, label logic, GameState.hovered) works with string ids,
+     so unwrap here — passing the object through made every hotspot
+     click miss every string comparison in puzzles.js (QA B1). */
   function hotspotAt(x, y) {
     if (window.Hotspots && typeof window.Hotspots.getHotspotAt === 'function') {
-      return window.Hotspots.getHotspotAt(x, y);
+      var h = window.Hotspots.getHotspotAt(x, y);
+      return h ? h.id : null;
     }
     return null;
   }
